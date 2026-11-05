@@ -1,7 +1,11 @@
+/* useState allows a component to store real information 
+that changes overtime */
 
+import { useState } from 'react'
 import './App.css'
 
 function App() {
+  const [sessions, setSessions] = useState(0)
   return (
     <div className="app">
       <header className="header">
@@ -18,7 +22,7 @@ function App() {
         <section className="stats">
           <div className="stat-card">
             <h3>Total Sessions</h3>
-            <p>0</p>
+            <p>{sessions}</p>
           </div>
 
           <div className="stat-card">
@@ -30,7 +34,7 @@ function App() {
         <section className="training">
           <div className="section-heading">
             <h2>Recent Training</h2>
-            <button type="button">+ Add Session</button>
+            <button type="button" onClick={() => setSessions(sessions +1)}> + New training session </button>
           </div>
 
           <div className="empty-state">
