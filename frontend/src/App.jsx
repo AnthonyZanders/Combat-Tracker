@@ -6,6 +6,7 @@ import './App.css'
 
 function App() {
   const [sessions, setSessions] = useState(0)
+  const [showForm, setShowForm] = useState(false)
   return (
     <div className="app">
       <header className="header">
@@ -19,22 +20,67 @@ function App() {
           <p>This is where you can check your training progress.</p>
         </section>
 
-        <section className="stats">
-          <div className="stat-card">
-            <h3>Total Sessions</h3>
-            <p>{sessions}</p>
-          </div>
+        
+<section className="stats">
 
-          <div className="stat-card">
-            <h3>Training Time</h3>
-            <p>0 minutes</p>
-          </div>
-        </section>
+  {/* Training Widget */}
+  <div className="stat-card">
+    <div className="widget-header">
+      <h3>Training</h3>
+      <span>↗</span>
+    </div>
+
+    <div className="widget-content">
+      <p className="widget-value">185 <span>min</span></p>
+      <p className="widget-description">3 disciplines this week</p>
+    </div>
+  </div>
+
+  {/* Lifting Widget */}
+  <div className="stat-card">
+    <div className="widget-header">
+      <h3>Lifting</h3>
+      <span>↗</span>
+    </div>
+
+    <div className="widget-content">
+      <p className="widget-value">225 <span>lb</span></p>
+      <p className="widget-description">Deadlift PR</p>
+    </div>
+  </div>
+
+  {/* Nutrition Widget */}
+  <div className="stat-card">
+    <div className="widget-header">
+      <h3>Nutrition</h3>
+      <span>↗</span>
+    </div>
+
+    <div className="widget-content">
+      <p className="widget-value">1,840 <span>kcal</span></p>
+      <p className="widget-description">of 2,300 kcal today</p>
+    </div>
+  </div>
+
+  {/* Body Weight Widget */}
+  <div className="stat-card">
+    <div className="widget-header">
+      <h3>Body Weight</h3>
+      <span>↗</span>
+    </div>
+
+    <div className="widget-content">
+      <p className="widget-value">168.4 <span>lb</span></p>
+      <p className="widget-description">Current weight</p>
+    </div>
+  </div>
+
+</section>
 
         <section className="training">
           <div className="section-heading">
             <h2>Recent Training</h2>
-            <button type="button" onClick={() => setSessions(sessions +1)}> + New training session </button>
+            <button type="button" onClick={() => setShowForm(true)}> + New training session </button>
           </div>
 
           <div className="empty-state">
