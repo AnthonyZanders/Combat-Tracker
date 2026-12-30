@@ -7,6 +7,26 @@ import './App.css'
 function App() {
   const [sessions, setSessions] = useState(0)
   const [showForm, setShowForm] = useState(false)
+  /*Sets the training minutes and training goal instead of displaying text. */
+  /*This will instead be used for the calorie data. */
+  /*const [currentNutrition, setTrainingMinutes] = useState(1000)*/
+  /*const [nutritionGoal, setTrainingGoal] = useState(3000)*/
+  /*Instead of a progress bar, will use a bar chart of the daily progress on the training widget */ 
+  /* Calculates the training so it can update without changing the goal. */
+  /*const trainingProgress = Math.min(
+    (trainingMinutes / trainingGoal) * 100, 
+    100
+  )*/
+  /*Instead of progress bar, I'll instead use a bar chart. */
+    const trainingData = [
+  { day: 'Mon', minutes: 30 },
+  { day: 'Tue', minutes: 45 },
+  { day: 'Wed', minutes: 20 },
+  { day: 'Thu', minutes: 60 },
+  { day: 'Fri', minutes: 30 },
+  { day: 'Sat', minutes: 0 },
+  { day: 'Sun', minutes: 0 }
+]
   return (
     <div className="app">
       <header className="header">
@@ -23,6 +43,7 @@ function App() {
         
 <section className="stats">
 
+  {/* Progress bar for the widget for user to see current progress*/}
   {/* Training Widget */}
   <div className="stat-card">
     <div className="widget-header">
@@ -30,21 +51,49 @@ function App() {
       <span>↗</span>
     </div>
 
-    <div className="widget-content">
-      <p className="widget-value">185 <span>min</span></p>
-      <p className="widget-description">3 disciplines this week</p>
+    <div className="widget-layout">
 
-      /* Progress bar for the widget for user to see current progress. */
-      <div ClassName ="Progress-section">
-        <div ClassName = "Progress-Label">
-          <span>Weekly Goal</span>
-          <span>185 / 300 min</span>
-      </div>
+  {/* Left side: Training information */}
+  <div className="widget-content">
+    <p className="widget-value">
+      {trainingMinutes} <span>min</span>
+    </p>
 
-
-
-    </div>
+    <p className="widget-description">
+      3 disciplines this week
+    </p>
   </div>
+
+  {/* Right side: bar chart section*/}
+  <div className="chart-section">
+
+  <p className="chart-title">Daily Activity</p>
+
+  <div className="bar-chart">
+
+    {trainingData.map((item, index) => (
+      <div className="bar-column" key={index}>
+
+        <div className="bar-container">
+          <div
+            className="bar"
+            style={{
+              height: `${(item.minutes / 60) * 100}%`
+            }}
+          ></div>
+        </div>
+
+        <span>{item.day}</span>
+
+      </div>
+    ))}
+
+  </div>
+
+  </div>
+</div>
+</div>
+
 
   {/* Lifting Widget */}
   <div className="stat-card">

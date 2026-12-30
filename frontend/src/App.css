@@ -138,6 +138,117 @@ body {
   font-weight: 600;
   color: #657168;
 }
+/* Positions information and progress side by side */
+.widget-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+}
+
+/* Left side information */
+.widget-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+/* Progress label */
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: #657168;
+  margin-bottom: 8px;
+}
+
+/* Progress section inside each widget */
+.progress-section {
+  width: 45%;
+  margin-top: 0;
+}
+
+/* Labels above the progress bar */
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: #657168;
+  margin-bottom: 8px;
+}
+
+/* Background of progress bar (will be used for nutrtion*/
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #E5EBE6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Actual progress (will be used for nutrition)*/
+.progress-fill {
+  width: 61.7%;
+  height: 100%;
+  background-color: #174D38;
+  border-radius: 10px;
+}
+
+/* This is for the bar chart including the title, chart itself, columns*/
+.chart-section {
+  width: 45%;
+}
+
+.chart-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #657168;
+  margin: 0 0 10px;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  height: 85px;
+}
+
+.bar-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  height: 100%;
+  gap: 5px;
+}
+
+.bar-container {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 65px;
+  background: #E5EBE6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar {
+  width: 100%;
+  background: #174D38;
+  border-radius: 4px;
+}
+
+.bar-column span {
+  font-size: 10px;
+  color: #657168;
+}
+
 
 
 
