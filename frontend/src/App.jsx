@@ -33,6 +33,16 @@ function App() {
     <div className="widget-content">
       <p className="widget-value">185 <span>min</span></p>
       <p className="widget-description">3 disciplines this week</p>
+
+      /* Progress bar for the widget for user to see current progress. */
+      <div ClassName ="Progress-section">
+        <div ClassName = "Progress-Label">
+          <span>Weekly Goal</span>
+          <span>185 / 300 min</span>
+      </div>
+
+
+
     </div>
   </div>
 
