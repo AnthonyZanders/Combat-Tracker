@@ -64,11 +64,20 @@ const bodyWeightData = [
   { day: 'Sun', weight: 168.4 }
 ]
 
+/*This gets the current day and month*/
+const today = new Date()
+
+const currentDay = today.toLocaleDateString('en-US', {weekday: 'long'})
+const currentDate = today.toLocaleDateString('en-US', {month: 'short', day:'numeric'})
+
   return (
     <div className="app">
       <header className="header">
         <h1>Combat-Training-Tracker</h1>
-        <p>Your training. Your hard work. All tracked here.</p>
+
+        <p>
+          {currentDay} / {currentDate}
+        </p>
       </header>
 
       <main className="dashboard">

@@ -31,10 +31,9 @@ body {
 /* Top header of the App*/   
 /* This styles the header that will have the app name & tagline */
 .header {
-   background-color:#174D38;
    color: white;
-
    padding: 28px 8%;
+   text-align: left;
 }
 
 .header h1{
@@ -45,8 +44,7 @@ body {
 /* this changes the text below the title at the top */
 .header p{
    margin: 8px 0 0;
-
-   color: white;
+   color: black;
 }
 
 /*Main dashboard contents */
