@@ -17,20 +17,25 @@ import {
 function App() {
   const [sessions, setSessions] = useState(0)
   const [showForm, setShowForm] = useState(false)
+
   /*These two const's are used to store the react variables for the nutrition current progress and overall goal.*/
   const [caloriesConsumed, setCaloriesConsumed] = useState(1500)
   const [calorieGoal, setCalorieGoal] = useState(2500)
+
   /*Used to track the progress of the training to the overall goal. */
   const [trainingMinutes, setTrainingMinutes] = useState(185)
   const [trainingGoal, setTrainingGoal] = useState(300)
+
   /* Calculates the progres of the nutrition so it can update without changing the goal. */
   const nutritionProgress = calorieGoal > 0
   ? Math.min((caloriesConsumed / calorieGoal) * 100, 100)
   : 0
+
   /*Will be used to calculate the training progress. */
   const trainingProgress = trainingGoal > 0
   ? Math.min((trainingMinutes / trainingGoal) * 100, 100)
   : 0
+
   /*Instead of progress bar, I'll instead use a bar chart. */
   /* Fake data that will be replace for the users data from MySQL */
   const trainingData = [
@@ -64,6 +69,37 @@ const bodyWeightData = [
   { day: 'Sun', weight: 168.4 }
 ]
 
+/* This stores the date that is selected by the user. */
+const [selectedDate, setSelectedDate] = useState(() => new Date())
+
+/* Calculates the Monday of the selected week */
+const weekStart = new Date(selectedDate)
+const dayOfWeek = weekStart.getDay()
+
+weekStart.setDate(weekStart.getDate() + (dayOfWeek === 0 ? -6 : 1 - dayOfWeek))
+
+/* Calculates the Sunday of the selected week */
+const weekend = new Date(weekStart)
+weekend.setDate(weekend.getDate() + 6)
+
+/* Formats the dates */
+const formatDate = (date) => {
+return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric'
+  })
+}
+
+/* Converts a date to YYYY-MM-DD using local time */
+const formatInputDate = (date) => {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+
+  return `${year}-${month}-${day}`
+}
+
+
 /*This gets the current day and month*/
 const today = new Date()
 
@@ -73,17 +109,37 @@ const currentDate = today.toLocaleDateString('en-US', {month: 'short', day:'nume
   return (
     <div className="app">
       <header className="header">
-        <h1>Combat-Training-Tracker</h1>
 
-        <p>
-          {currentDay} / {currentDate}
-        </p>
-      </header>
+  {/* Left side: App title and current date */}
+  <div className="header-left">
+    <h1>Combat-Training-Tracker</h1>
 
+    <p>
+      {currentDay} / {currentDate}
+    </p>
+  </div>
+
+  {/* Right side: Weekly calendar selector */}
+  <div className="week-selector">
+    <span className="calendar-icon">📅</span>
+
+    <span>
+      {formatDate(weekStart)} - {formatDate(weekend)}
+    </span>
+
+    <input
+      type="date"
+      value={formatInputDate(selectedDate)}
+      onChange={(e) => {
+        setSelectedDate(new Date(`${e.target.value}T12:00:00`))
+      }}
+      aria-label="Select a date to view its week"
+    />
+  </div>
+</header>
       <main className="dashboard">
         <section className="welcome">
-          <h2>Training Dashboard</h2>
-          <p>This is where you can check your training progress.</p>
+          <h2>Your Trackers</h2>
         </section>
 
         
