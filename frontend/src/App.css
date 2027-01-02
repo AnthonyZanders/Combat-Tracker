@@ -205,15 +205,16 @@ body {
   font-size: 12px;
   font-weight: 600;
   color: #657168;
-  margin: 0 0 10px;
+  margin: 0 0 5px;
 }
 
 .bar-chart {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 6px;
-  height: 85px;
+  gap: 5px;
+  height: 70px;
+  width: 100%;
 }
 
 .bar-column {
@@ -222,15 +223,16 @@ body {
   align-items: center;
   justify-content: flex-end;
   flex: 1;
+  min-width: 0;
   height: 100%;
-  gap: 5px;
+  gap: 4px;
 }
 
 .bar-container {
   display: flex;
   align-items: flex-end;
   width: 100%;
-  height: 65px;
+  height: 55px;
   background: #E5EBE6;
   border-radius: 4px;
   overflow: hidden;
@@ -243,12 +245,21 @@ body {
 }
 
 .bar-column span {
-  font-size: 10px;
+  font-size: 9px;
   color: #657168;
+  white-space: nowrap;
 }
 
 /* Line graph used for the lifting section. */
 .lifting-chart {
+  width: 45%;
+  height: 100px;
+  min-width: 0;
+  margin-top: 0px;
+}
+
+/* Line graph used for the lifting section. */
+.body-weight-chart {
   width: 45%;
   height: 100px;
   min-width: 0;

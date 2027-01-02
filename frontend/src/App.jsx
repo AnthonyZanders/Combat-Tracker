@@ -34,13 +34,13 @@ function App() {
   /*Instead of progress bar, I'll instead use a bar chart. */
   /* Fake data that will be replace for the users data from MySQL */
   const trainingData = [
-  { day: 'Mon', minutes: 30 },
-  { day: 'Tue', minutes: 45 },
-  { day: 'Wed', minutes: 20 },
-  { day: 'Thu', minutes: 60 },
-  { day: 'Fri', minutes: 30 },
-  { day: 'Sat', minutes: 0 },
-  { day: 'Sun', minutes: 0 }
+  { day: 'M', minutes: 30 },
+  { day: 'Tu', minutes: 45 },
+  { day: 'W', minutes: 20 },
+  { day: 'Th', minutes: 60 },
+  { day: 'F', minutes: 30 },
+  { day: 'S', minutes: 100},
+  { day: 'S', minutes: 0 }
 ]
 
 /*Fake data for the training line graph*/
@@ -212,10 +212,32 @@ const bodyWeightData = [
       <span>↗</span>
     </div>
 
+    <div className="widget-layout">
+
     <div className="widget-content">
       <p className="widget-value">168.4 <span>lb</span></p>
       <p className="widget-description">Current weight</p>
     </div>
+
+
+    {/* Right side: Body weight graph */}
+    <div className="body-weight-chart">
+      <ResponsiveContainer width="100%" height="100%">
+        <LineChart data={bodyWeightData}>
+          <XAxis dataKey="day" tick={{ fontSize: 10 }} />
+          <YAxis domain={['dataMin - 1', 'dataMax + 1']} hide />
+          <Tooltip />
+          <Line
+            type="monotone"
+            dataKey="weight"
+            stroke="#174D38"
+            strokeWidth={2}
+            dot={{ r: 3 }}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  </div>
   </div>
 
 </section>
